@@ -31,16 +31,16 @@ class UserLoginSerializer(TokenObtainPairSerializer):
                     data['email']= user.email
                     data['username']=user.username
                     update_last_login(None, user)
-                    products = stripe.Product.list(limit=10000)
-                    for product in products:
-                        price = stripe.Price.retrieve(product.default_price)
-                        update_product = Product.objects.filter(Q(seller = user) & Q(product_id=product.id)).first()                       
-                        update_product.description = product.description
-                        update_product.image = product.images[0]
-                        update_product.title = product.name
-                        update_product.price_origin = price.unit_amount
-                        update_product.description = product.description
-                        update_product.save()
+                    # products = stripe.Product.list(limit=10000) #Error here
+                    # for product in products:
+                        # price = stripe.Price.retrieve(product.default_price)
+                        # update_product = Product.objects.filter(Q(seller = user) & Q(product_id=product.id)).first()                       
+                        # update_product.description = product.description
+                        # update_product.image = product.images[0]
+                        # update_product.title = product.name
+                        # update_product.price_origin = price.unit_amount
+                        # update_product.description = product.description
+                        # update_product.save()
                 except User.DoesNotExist:
                     raise serializers.ValidationError(
                         'password incorrect'
